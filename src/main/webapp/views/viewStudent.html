@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>View Student</title>
+</head>
+<body>
+    Xin chào: <span th:text="${username}"></span>
+    <div>Từ session: <span th:text="${session.username}"></span></div>
+    <table border="1">
+        <tr>
+            <td>Student Id:</td>
+            <td th:text="${student.id}"></td>
+        </tr>
+        <tr>
+            <td>Student Name:</td>
+            <td th:text="${student.name}"></td>
+        </tr>
+        <tr>
+            <td>Class name:</td>
+            <td th:text="${student.className}"></td>
+        </tr>
+    </table>
+    <a th:href="@{/home}">list student</a>
+</body>
+</html>

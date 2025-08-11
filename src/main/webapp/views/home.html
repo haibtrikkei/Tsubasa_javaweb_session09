@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <div th:replace="header::header"></div>
+    <hr>
+    Xin chào: <span th:text="${session.username}"></span>
+    <hr>
+    <h1>Welcome view with thymeleaf</h1>
+    <h3 th:text="${name}"></h3>
+    <hr>
+    <h1>DANH SÁCH SINH VIÊN</h1>
+    <table border="1">
+        <tr>
+            <th>Mã sinh viên</th>
+            <th>Họ tên</th>
+            <th>Lớp học</th>
+            <th>details</th>
+        </tr>
+
+        <tr th:each="st:${list}">
+            <td th:text="${st.id}"></td>
+            <td th:text="${st.name}"></td>
+            <td th:text="${st.className}"></td>
+            <td>
+                <a th:href="@{home/detail/{id}(id=${st.id})}">view</a>
+            </td>
+        </tr>
+    </table>
+    <a th:href="@{home/init-insert-student}">Insert Student</a><br>
+    <a th:href="@{home/dung-cookie}">Sử dụng cookie</a><br>
+    <a th:href="@{home/lay-cookie}">Lấy cookie</a>
+</body>
+</html>
