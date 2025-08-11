@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home!</title>
+</head>
+<body>
+<a th:href="@{home/change-language?lang=vi}"><span th:text="#{vi}"></span></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <a th:href="@{home/change-language?lang=en}"><span th:text="#{en}"></span></a><br>
+    <h1 th:text="#{hello}">!!!</h1>
+    <h3>Họ tên: <span th:text="${name}"></span></h3>
+</body>
+</html>
